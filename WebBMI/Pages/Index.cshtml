@@ -25,9 +25,18 @@
                         <input name="fieldWeight" class="form-control" type="text" value="@Model.fieldWeight" />
                         <br />
                         <button type="submit" asp-page-handler="Calculate" class="btn btn-primary">計算</button>
-                        <label>
-                            BMI :  @Model.BmiResult
-                        </label>
+                        @if (Model.ErrorMessage != null)
+                        {
+                            <p role="alert">@Model.ErrorMessage</p>
+                        }
+                        else
+                        {
+                            <label>BMI :  @Model.BmiResult</label>
+                            @if (Model.HealthAdvice != null)
+                            {
+                                <p>@Model.HealthAdvice</p>
+                            }
+                        }
                     </div>
             </form>
         </div>
